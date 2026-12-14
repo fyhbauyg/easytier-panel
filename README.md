@@ -8,6 +8,10 @@
 
 > 独立第三方应用，不是 EasyTier 官方发布，未复制官方前端资源。官方项目及其前端遵循 LGPL-3.0。
 
+## 模块 WebUI
+
+仓库新增 [webui](webui/README.md)：直接安装到现有 EasyTier Magisk 模块的 `webroot/`，由 root 管理器的 WebUI 宿主打开，不需要 APK 更新、Web 服务器或常驻进程。包含运行总览、节点延迟/丢包率/NAT 表、本机详情、遮盖敏感字段的配置预览与运行日志，适配的 Root 桥为 `ksu.exec(cmd, callback)`。已部署到备用 Redmi 的 `/data/adb/modules/easytier_magisk/webroot/` 并在已安装的 KsuWebUI 宿主机真机验证。该 WebUI 当前只读，配置修改仍使用 Android 面板 v2.4.0。
+
 ## 1. 当前交付
 
 | 文件 | 说明 |
