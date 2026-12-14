@@ -259,7 +259,11 @@ v2.2.2 追加真机检查：三点菜单只显示立即刷新、设置、关于�
 - 提示弹窗显示当前版本、最新版本和 Release 说明，按钮为“立即更新”“以后再说”“打开发布页”。点“立即更新”自动下载 Release 中最大的 `EasyTierPanel-*.apk` 到应用缓存 `cache/update`，弹窗内显示百分比进度；下载完成后通过应用私有只读 `UpdateApkProvider` 的 `content://` URI 拉起系统安装器，由用户确认安装。应用不做静默安装。
 - 不硬编码任何 GitHub 凭据到 APK；只访问公开 Release API 和资产地址。仅新增 `INTERNET` 与 `REQUEST_INSTALL_PACKAGES` 权限。下载失败、仓库无 Release、无 APK 资产或网络不可达时给出中文错误，原配置文件和现有运行不受影响。
 
-设备 v2.4.0 真机验证见交付说明；github 仓库初始提交与正式 v2.4.0 Release 同步发布，后续发版只需上传新的 `EasyTierPanel-x.y.z.apk` 并在应用内检查更新。
+![关于页面仓库链接与在线更新](docs/screenshots/v240-about.png)
+
+设备 v2.4.0 真机验证：打开编辑器默认显示“只读预览 · 编辑已锁定”，所有配置输入为 disabled，保存不可用；点按切换到编辑模式后仅当前生效的 command_args 输入变为 enabled，未修改时再次点按可恢复只读，取消后两份配置哈希均未变化。关于页面真机显示仓库链接与更新区，点击仓库链接成功跳到系统浏览器 Via；应用实际请求 GitHub API 得到“已是最新版本 v2.4.0”。正式 Release 资产经桌面代理下载回读为 11,141,952 字节，SHA-256 与本地发布 APK 完全一致。
+
+GitHub 仓库初始提交与正式 v2.4.0 Release 同步发布，后续发版只需上传新的 `EasyTierPanel-x.y.z.apk` 并在应用内检查更新。
 
 ## 12. 已知限制
 
