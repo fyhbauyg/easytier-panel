@@ -1,0 +1,1166 @@
+[
+  {
+    "name": "compression_bytes_rx_after",
+    "value": 12718,
+    "labels": {
+      "network_name": "demo-net"
+    }
+  },
+  {
+    "name": "compression_bytes_rx_before",
+    "value": 13278,
+    "labels": {
+      "network_name": "demo-net"
+    }
+  },
+  {
+    "name": "compression_bytes_tx_after",
+    "value": 11223,
+    "labels": {
+      "network_name": "demo-net"
+    }
+  },
+  {
+    "name": "compression_bytes_tx_before",
+    "value": 11223,
+    "labels": {
+      "network_name": "demo-net"
+    }
+  },
+  {
+    "name": "peer_rpc_client_rx",
+    "value": 6,
+    "labels": {
+      "dst_peer_id": "1000000002",
+      "method_name": "sync_route_info",
+      "network_name": "demo-net",
+      "service_name": "OspfRouteRpc",
+      "src_peer_id": "1000000001",
+      "status": "success"
+    }
+  },
+  {
+    "name": "peer_rpc_client_rx",
+    "value": 1,
+    "labels": {
+      "dst_peer_id": "1000000006",
+      "method_name": "get_ip_list",
+      "network_name": "demo-net",
+      "service_name": "DirectConnectorRpc",
+      "src_peer_id": "1000000001",
+      "status": "success"
+    }
+  },
+  {
+    "name": "peer_rpc_client_rx",
+    "value": 7,
+    "labels": {
+      "dst_peer_id": "1000000006",
+      "method_name": "sync_route_info",
+      "network_name": "demo-net",
+      "service_name": "OspfRouteRpc",
+      "src_peer_id": "1000000001",
+      "status": "success"
+    }
+  },
+  {
+    "name": "peer_rpc_client_rx",
+    "value": 1,
+    "labels": {
+      "dst_peer_id": "1000000004",
+      "method_name": "exchange_mapped_addr",
+      "network_name": "demo-net",
+      "service_name": "TcpHolePunchRpc",
+      "src_peer_id": "1000000001",
+      "status": "success"
+    }
+  },
+  {
+    "name": "peer_rpc_client_rx",
+    "value": 1,
+    "labels": {
+      "dst_peer_id": "1000000004",
+      "method_name": "get_ip_list",
+      "network_name": "demo-net",
+      "service_name": "DirectConnectorRpc",
+      "src_peer_id": "1000000001",
+      "status": "success"
+    }
+  },
+  {
+    "name": "peer_rpc_client_rx",
+    "value": 1,
+    "labels": {
+      "dst_peer_id": "1000000005",
+      "method_name": "exchange_mapped_addr",
+      "network_name": "demo-net",
+      "service_name": "TcpHolePunchRpc",
+      "src_peer_id": "1000000001",
+      "status": "success"
+    }
+  },
+  {
+    "name": "peer_rpc_client_rx",
+    "value": 4,
+    "labels": {
+      "dst_peer_id": "1000000005",
+      "method_name": "get_global_peer_map",
+      "network_name": "demo-net",
+      "service_name": "PeerCenterRpc",
+      "src_peer_id": "1000000001",
+      "status": "success"
+    }
+  },
+  {
+    "name": "peer_rpc_client_rx",
+    "value": 1,
+    "labels": {
+      "dst_peer_id": "1000000005",
+      "method_name": "get_ip_list",
+      "network_name": "demo-net",
+      "service_name": "DirectConnectorRpc",
+      "src_peer_id": "1000000001",
+      "status": "success"
+    }
+  },
+  {
+    "name": "peer_rpc_client_rx",
+    "value": 4,
+    "labels": {
+      "dst_peer_id": "1000000005",
+      "method_name": "report_peers",
+      "network_name": "demo-net",
+      "service_name": "PeerCenterRpc",
+      "src_peer_id": "1000000001",
+      "status": "success"
+    }
+  },
+  {
+    "name": "peer_rpc_client_tx",
+    "value": 6,
+    "labels": {
+      "dst_peer_id": "1000000002",
+      "method_name": "sync_route_info",
+      "network_name": "demo-net",
+      "service_name": "OspfRouteRpc",
+      "src_peer_id": "1000000001"
+    }
+  },
+  {
+    "name": "peer_rpc_client_tx",
+    "value": 1,
+    "labels": {
+      "dst_peer_id": "1000000006",
+      "method_name": "get_ip_list",
+      "network_name": "demo-net",
+      "service_name": "DirectConnectorRpc",
+      "src_peer_id": "1000000001"
+    }
+  },
+  {
+    "name": "peer_rpc_client_tx",
+    "value": 1,
+    "labels": {
+      "dst_peer_id": "1000000006",
+      "method_name": "select_punch_listener",
+      "network_name": "demo-net",
+      "service_name": "UdpHolePunchRpc",
+      "src_peer_id": "1000000001"
+    }
+  },
+  {
+    "name": "peer_rpc_client_tx",
+    "value": 7,
+    "labels": {
+      "dst_peer_id": "1000000006",
+      "method_name": "sync_route_info",
+      "network_name": "demo-net",
+      "service_name": "OspfRouteRpc",
+      "src_peer_id": "1000000001"
+    }
+  },
+  {
+    "name": "peer_rpc_client_tx",
+    "value": 1,
+    "labels": {
+      "dst_peer_id": "1000000004",
+      "method_name": "exchange_mapped_addr",
+      "network_name": "demo-net",
+      "service_name": "TcpHolePunchRpc",
+      "src_peer_id": "1000000001"
+    }
+  },
+  {
+    "name": "peer_rpc_client_tx",
+    "value": 1,
+    "labels": {
+      "dst_peer_id": "1000000004",
+      "method_name": "get_ip_list",
+      "network_name": "demo-net",
+      "service_name": "DirectConnectorRpc",
+      "src_peer_id": "1000000001"
+    }
+  },
+  {
+    "name": "peer_rpc_client_tx",
+    "value": 1,
+    "labels": {
+      "dst_peer_id": "1000000005",
+      "method_name": "exchange_mapped_addr",
+      "network_name": "demo-net",
+      "service_name": "TcpHolePunchRpc",
+      "src_peer_id": "1000000001"
+    }
+  },
+  {
+    "name": "peer_rpc_client_tx",
+    "value": 4,
+    "labels": {
+      "dst_peer_id": "1000000005",
+      "method_name": "get_global_peer_map",
+      "network_name": "demo-net",
+      "service_name": "PeerCenterRpc",
+      "src_peer_id": "1000000001"
+    }
+  },
+  {
+    "name": "peer_rpc_client_tx",
+    "value": 1,
+    "labels": {
+      "dst_peer_id": "1000000005",
+      "method_name": "get_ip_list",
+      "network_name": "demo-net",
+      "service_name": "DirectConnectorRpc",
+      "src_peer_id": "1000000001"
+    }
+  },
+  {
+    "name": "peer_rpc_client_tx",
+    "value": 4,
+    "labels": {
+      "dst_peer_id": "1000000005",
+      "method_name": "report_peers",
+      "network_name": "demo-net",
+      "service_name": "PeerCenterRpc",
+      "src_peer_id": "1000000001"
+    }
+  },
+  {
+    "name": "peer_rpc_duration_ms",
+    "value": 217,
+    "labels": {
+      "dst_peer_id": "1000000002",
+      "method_name": "sync_route_info",
+      "network_name": "demo-net",
+      "service_name": "OspfRouteRpc",
+      "src_peer_id": "1000000001",
+      "status": "success"
+    }
+  },
+  {
+    "name": "peer_rpc_duration_ms",
+    "value": 0,
+    "labels": {
+      "dst_peer_id": "1000000001",
+      "method_name": "get_ip_list",
+      "network_name": "demo-net",
+      "service_name": "DirectConnectorRpc",
+      "src_peer_id": "1000000003",
+      "status": "success"
+    }
+  },
+  {
+    "name": "peer_rpc_duration_ms",
+    "value": 0,
+    "labels": {
+      "dst_peer_id": "1000000001",
+      "method_name": "get_ip_list",
+      "network_name": "demo-net",
+      "service_name": "DirectConnectorRpc",
+      "src_peer_id": "1000000006",
+      "status": "success"
+    }
+  },
+  {
+    "name": "peer_rpc_duration_ms",
+    "value": 0,
+    "labels": {
+      "dst_peer_id": "1000000001",
+      "method_name": "get_ip_list",
+      "network_name": "demo-net",
+      "service_name": "DirectConnectorRpc",
+      "src_peer_id": "1000000004",
+      "status": "success"
+    }
+  },
+  {
+    "name": "peer_rpc_duration_ms",
+    "value": 0,
+    "labels": {
+      "dst_peer_id": "1000000001",
+      "method_name": "get_ip_list",
+      "network_name": "demo-net",
+      "service_name": "DirectConnectorRpc",
+      "src_peer_id": "1000000005",
+      "status": "success"
+    }
+  },
+  {
+    "name": "peer_rpc_duration_ms",
+    "value": 78,
+    "labels": {
+      "dst_peer_id": "1000000001",
+      "method_name": "select_punch_listener",
+      "network_name": "demo-net",
+      "service_name": "UdpHolePunchRpc",
+      "src_peer_id": "1000000004",
+      "status": "success"
+    }
+  },
+  {
+    "name": "peer_rpc_duration_ms",
+    "value": 0,
+    "labels": {
+      "dst_peer_id": "1000000001",
+      "method_name": "select_punch_listener",
+      "network_name": "demo-net",
+      "service_name": "UdpHolePunchRpc",
+      "src_peer_id": "1000000005",
+      "status": "success"
+    }
+  },
+  {
+    "name": "peer_rpc_duration_ms",
+    "value": 2009,
+    "labels": {
+      "dst_peer_id": "1000000001",
+      "method_name": "send_punch_packet_cone",
+      "network_name": "demo-net",
+      "service_name": "UdpHolePunchRpc",
+      "src_peer_id": "1000000004",
+      "status": "success"
+    }
+  },
+  {
+    "name": "peer_rpc_duration_ms",
+    "value": 2009,
+    "labels": {
+      "dst_peer_id": "1000000001",
+      "method_name": "send_punch_packet_cone",
+      "network_name": "demo-net",
+      "service_name": "UdpHolePunchRpc",
+      "src_peer_id": "1000000005",
+      "status": "success"
+    }
+  },
+  {
+    "name": "peer_rpc_duration_ms",
+    "value": 198,
+    "labels": {
+      "dst_peer_id": "1000000001",
+      "method_name": "send_udp_hole_punch_packet",
+      "network_name": "demo-net",
+      "service_name": "DirectConnectorRpc",
+      "src_peer_id": "1000000004",
+      "status": "success"
+    }
+  },
+  {
+    "name": "peer_rpc_duration_ms",
+    "value": 196,
+    "labels": {
+      "dst_peer_id": "1000000001",
+      "method_name": "send_udp_hole_punch_packet",
+      "network_name": "demo-net",
+      "service_name": "DirectConnectorRpc",
+      "src_peer_id": "1000000005",
+      "status": "success"
+    }
+  },
+  {
+    "name": "peer_rpc_duration_ms",
+    "value": 7,
+    "labels": {
+      "dst_peer_id": "1000000001",
+      "method_name": "sync_route_info",
+      "network_name": "demo-net",
+      "service_name": "OspfRouteRpc",
+      "src_peer_id": "1000000002",
+      "status": "success"
+    }
+  },
+  {
+    "name": "peer_rpc_duration_ms",
+    "value": 6,
+    "labels": {
+      "dst_peer_id": "1000000001",
+      "method_name": "sync_route_info",
+      "network_name": "demo-net",
+      "service_name": "OspfRouteRpc",
+      "src_peer_id": "1000000006",
+      "status": "success"
+    }
+  },
+  {
+    "name": "peer_rpc_duration_ms",
+    "value": 37,
+    "labels": {
+      "dst_peer_id": "1000000006",
+      "error_type": "Some(InvalidService(InvalidService { service_name: \"\\\"UdpHolePunchRpc\\\"\" }))",
+      "method_name": "select_punch_listener",
+      "network_name": "demo-net",
+      "service_name": "UdpHolePunchRpc",
+      "src_peer_id": "1000000001",
+      "status": "error"
+    }
+  },
+  {
+    "name": "peer_rpc_duration_ms",
+    "value": 109,
+    "labels": {
+      "dst_peer_id": "1000000006",
+      "method_name": "get_ip_list",
+      "network_name": "demo-net",
+      "service_name": "DirectConnectorRpc",
+      "src_peer_id": "1000000001",
+      "status": "success"
+    }
+  },
+  {
+    "name": "peer_rpc_duration_ms",
+    "value": 268,
+    "labels": {
+      "dst_peer_id": "1000000006",
+      "method_name": "sync_route_info",
+      "network_name": "demo-net",
+      "service_name": "OspfRouteRpc",
+      "src_peer_id": "1000000001",
+      "status": "success"
+    }
+  },
+  {
+    "name": "peer_rpc_duration_ms",
+    "value": 735,
+    "labels": {
+      "dst_peer_id": "1000000004",
+      "method_name": "exchange_mapped_addr",
+      "network_name": "demo-net",
+      "service_name": "TcpHolePunchRpc",
+      "src_peer_id": "1000000001",
+      "status": "success"
+    }
+  },
+  {
+    "name": "peer_rpc_duration_ms",
+    "value": 83,
+    "labels": {
+      "dst_peer_id": "1000000004",
+      "method_name": "get_ip_list",
+      "network_name": "demo-net",
+      "service_name": "DirectConnectorRpc",
+      "src_peer_id": "1000000001",
+      "status": "success"
+    }
+  },
+  {
+    "name": "peer_rpc_duration_ms",
+    "value": 365,
+    "labels": {
+      "dst_peer_id": "1000000005",
+      "method_name": "exchange_mapped_addr",
+      "network_name": "demo-net",
+      "service_name": "TcpHolePunchRpc",
+      "src_peer_id": "1000000001",
+      "status": "success"
+    }
+  },
+  {
+    "name": "peer_rpc_duration_ms",
+    "value": 127,
+    "labels": {
+      "dst_peer_id": "1000000005",
+      "method_name": "get_global_peer_map",
+      "network_name": "demo-net",
+      "service_name": "PeerCenterRpc",
+      "src_peer_id": "1000000001",
+      "status": "success"
+    }
+  },
+  {
+    "name": "peer_rpc_duration_ms",
+    "value": 17,
+    "labels": {
+      "dst_peer_id": "1000000005",
+      "method_name": "get_ip_list",
+      "network_name": "demo-net",
+      "service_name": "DirectConnectorRpc",
+      "src_peer_id": "1000000001",
+      "status": "success"
+    }
+  },
+  {
+    "name": "peer_rpc_duration_ms",
+    "value": 188,
+    "labels": {
+      "dst_peer_id": "1000000005",
+      "method_name": "report_peers",
+      "network_name": "demo-net",
+      "service_name": "PeerCenterRpc",
+      "src_peer_id": "1000000001",
+      "status": "success"
+    }
+  },
+  {
+    "name": "peer_rpc_errors",
+    "value": 1,
+    "labels": {
+      "dst_peer_id": "1000000006",
+      "error_type": "Some(InvalidService(InvalidService { service_name: \"\\\"UdpHolePunchRpc\\\"\" }))",
+      "method_name": "select_punch_listener",
+      "network_name": "demo-net",
+      "service_name": "UdpHolePunchRpc",
+      "src_peer_id": "1000000001",
+      "status": "error"
+    }
+  },
+  {
+    "name": "peer_rpc_server_rx",
+    "value": 1,
+    "labels": {
+      "dst_peer_id": "1000000001",
+      "method_name": "get_ip_list",
+      "network_name": "demo-net",
+      "service_name": "DirectConnectorRpc",
+      "src_peer_id": "1000000003"
+    }
+  },
+  {
+    "name": "peer_rpc_server_rx",
+    "value": 1,
+    "labels": {
+      "dst_peer_id": "1000000001",
+      "method_name": "get_ip_list",
+      "network_name": "demo-net",
+      "service_name": "DirectConnectorRpc",
+      "src_peer_id": "1000000006"
+    }
+  },
+  {
+    "name": "peer_rpc_server_rx",
+    "value": 1,
+    "labels": {
+      "dst_peer_id": "1000000001",
+      "method_name": "get_ip_list",
+      "network_name": "demo-net",
+      "service_name": "DirectConnectorRpc",
+      "src_peer_id": "1000000004"
+    }
+  },
+  {
+    "name": "peer_rpc_server_rx",
+    "value": 1,
+    "labels": {
+      "dst_peer_id": "1000000001",
+      "method_name": "get_ip_list",
+      "network_name": "demo-net",
+      "service_name": "DirectConnectorRpc",
+      "src_peer_id": "1000000005"
+    }
+  },
+  {
+    "name": "peer_rpc_server_rx",
+    "value": 2,
+    "labels": {
+      "dst_peer_id": "1000000001",
+      "method_name": "select_punch_listener",
+      "network_name": "demo-net",
+      "service_name": "UdpHolePunchRpc",
+      "src_peer_id": "1000000004"
+    }
+  },
+  {
+    "name": "peer_rpc_server_rx",
+    "value": 2,
+    "labels": {
+      "dst_peer_id": "1000000001",
+      "method_name": "select_punch_listener",
+      "network_name": "demo-net",
+      "service_name": "UdpHolePunchRpc",
+      "src_peer_id": "1000000005"
+    }
+  },
+  {
+    "name": "peer_rpc_server_rx",
+    "value": 1,
+    "labels": {
+      "dst_peer_id": "1000000001",
+      "method_name": "send_punch_packet_cone",
+      "network_name": "demo-net",
+      "service_name": "UdpHolePunchRpc",
+      "src_peer_id": "1000000004"
+    }
+  },
+  {
+    "name": "peer_rpc_server_rx",
+    "value": 1,
+    "labels": {
+      "dst_peer_id": "1000000001",
+      "method_name": "send_punch_packet_cone",
+      "network_name": "demo-net",
+      "service_name": "UdpHolePunchRpc",
+      "src_peer_id": "1000000005"
+    }
+  },
+  {
+    "name": "peer_rpc_server_rx",
+    "value": 2,
+    "labels": {
+      "dst_peer_id": "1000000001",
+      "method_name": "send_udp_hole_punch_packet",
+      "network_name": "demo-net",
+      "service_name": "DirectConnectorRpc",
+      "src_peer_id": "1000000004"
+    }
+  },
+  {
+    "name": "peer_rpc_server_rx",
+    "value": 2,
+    "labels": {
+      "dst_peer_id": "1000000001",
+      "method_name": "send_udp_hole_punch_packet",
+      "network_name": "demo-net",
+      "service_name": "DirectConnectorRpc",
+      "src_peer_id": "1000000005"
+    }
+  },
+  {
+    "name": "peer_rpc_server_rx",
+    "value": 7,
+    "labels": {
+      "dst_peer_id": "1000000001",
+      "method_name": "sync_route_info",
+      "network_name": "demo-net",
+      "service_name": "OspfRouteRpc",
+      "src_peer_id": "1000000002"
+    }
+  },
+  {
+    "name": "peer_rpc_server_rx",
+    "value": 4,
+    "labels": {
+      "dst_peer_id": "1000000001",
+      "method_name": "sync_route_info",
+      "network_name": "demo-net",
+      "service_name": "OspfRouteRpc",
+      "src_peer_id": "1000000006"
+    }
+  },
+  {
+    "name": "peer_rpc_server_tx",
+    "value": 1,
+    "labels": {
+      "dst_peer_id": "1000000001",
+      "method_name": "get_ip_list",
+      "network_name": "demo-net",
+      "service_name": "DirectConnectorRpc",
+      "src_peer_id": "1000000003",
+      "status": "success"
+    }
+  },
+  {
+    "name": "peer_rpc_server_tx",
+    "value": 1,
+    "labels": {
+      "dst_peer_id": "1000000001",
+      "method_name": "get_ip_list",
+      "network_name": "demo-net",
+      "service_name": "DirectConnectorRpc",
+      "src_peer_id": "1000000006",
+      "status": "success"
+    }
+  },
+  {
+    "name": "peer_rpc_server_tx",
+    "value": 1,
+    "labels": {
+      "dst_peer_id": "1000000001",
+      "method_name": "get_ip_list",
+      "network_name": "demo-net",
+      "service_name": "DirectConnectorRpc",
+      "src_peer_id": "1000000004",
+      "status": "success"
+    }
+  },
+  {
+    "name": "peer_rpc_server_tx",
+    "value": 1,
+    "labels": {
+      "dst_peer_id": "1000000001",
+      "method_name": "get_ip_list",
+      "network_name": "demo-net",
+      "service_name": "DirectConnectorRpc",
+      "src_peer_id": "1000000005",
+      "status": "success"
+    }
+  },
+  {
+    "name": "peer_rpc_server_tx",
+    "value": 2,
+    "labels": {
+      "dst_peer_id": "1000000001",
+      "method_name": "select_punch_listener",
+      "network_name": "demo-net",
+      "service_name": "UdpHolePunchRpc",
+      "src_peer_id": "1000000004",
+      "status": "success"
+    }
+  },
+  {
+    "name": "peer_rpc_server_tx",
+    "value": 2,
+    "labels": {
+      "dst_peer_id": "1000000001",
+      "method_name": "select_punch_listener",
+      "network_name": "demo-net",
+      "service_name": "UdpHolePunchRpc",
+      "src_peer_id": "1000000005",
+      "status": "success"
+    }
+  },
+  {
+    "name": "peer_rpc_server_tx",
+    "value": 1,
+    "labels": {
+      "dst_peer_id": "1000000001",
+      "method_name": "send_punch_packet_cone",
+      "network_name": "demo-net",
+      "service_name": "UdpHolePunchRpc",
+      "src_peer_id": "1000000004",
+      "status": "success"
+    }
+  },
+  {
+    "name": "peer_rpc_server_tx",
+    "value": 1,
+    "labels": {
+      "dst_peer_id": "1000000001",
+      "method_name": "send_punch_packet_cone",
+      "network_name": "demo-net",
+      "service_name": "UdpHolePunchRpc",
+      "src_peer_id": "1000000005",
+      "status": "success"
+    }
+  },
+  {
+    "name": "peer_rpc_server_tx",
+    "value": 2,
+    "labels": {
+      "dst_peer_id": "1000000001",
+      "method_name": "send_udp_hole_punch_packet",
+      "network_name": "demo-net",
+      "service_name": "DirectConnectorRpc",
+      "src_peer_id": "1000000004",
+      "status": "success"
+    }
+  },
+  {
+    "name": "peer_rpc_server_tx",
+    "value": 2,
+    "labels": {
+      "dst_peer_id": "1000000001",
+      "method_name": "send_udp_hole_punch_packet",
+      "network_name": "demo-net",
+      "service_name": "DirectConnectorRpc",
+      "src_peer_id": "1000000005",
+      "status": "success"
+    }
+  },
+  {
+    "name": "peer_rpc_server_tx",
+    "value": 7,
+    "labels": {
+      "dst_peer_id": "1000000001",
+      "method_name": "sync_route_info",
+      "network_name": "demo-net",
+      "service_name": "OspfRouteRpc",
+      "src_peer_id": "1000000002",
+      "status": "success"
+    }
+  },
+  {
+    "name": "peer_rpc_server_tx",
+    "value": 4,
+    "labels": {
+      "dst_peer_id": "1000000001",
+      "method_name": "sync_route_info",
+      "network_name": "demo-net",
+      "service_name": "OspfRouteRpc",
+      "src_peer_id": "1000000006",
+      "status": "success"
+    }
+  },
+  {
+    "name": "traffic_bytes_forwarded",
+    "value": 0,
+    "labels": {
+      "network_name": "demo-net"
+    }
+  },
+  {
+    "name": "traffic_bytes_rx",
+    "value": 464,
+    "labels": {
+      "network_name": "demo-net"
+    }
+  },
+  {
+    "name": "traffic_bytes_rx_by_instance",
+    "value": 209,
+    "labels": {
+      "from_instance_id": "26c6d44c-0d6c-43c7-9eaa-b0fdf2fe8009",
+      "network_name": "demo-net"
+    }
+  },
+  {
+    "name": "traffic_bytes_rx_by_instance",
+    "value": 255,
+    "labels": {
+      "from_instance_id": "78f77f85-caa4-4502-989d-627991afd5f8",
+      "network_name": "demo-net"
+    }
+  },
+  {
+    "name": "traffic_bytes_self_rx",
+    "value": 13278,
+    "labels": {
+      "network_name": "demo-net"
+    }
+  },
+  {
+    "name": "traffic_bytes_self_tx",
+    "value": 11223,
+    "labels": {
+      "network_name": "demo-net"
+    }
+  },
+  {
+    "name": "traffic_bytes_tx",
+    "value": 0,
+    "labels": {
+      "network_name": "demo-net"
+    }
+  },
+  {
+    "name": "traffic_control_bytes_forwarded",
+    "value": 0,
+    "labels": {
+      "network_name": "demo-net"
+    }
+  },
+  {
+    "name": "traffic_control_bytes_rx",
+    "value": 280,
+    "labels": {
+      "network_name": "__access__"
+    }
+  },
+  {
+    "name": "traffic_control_bytes_rx",
+    "value": 18484,
+    "labels": {
+      "network_name": "demo-net"
+    }
+  },
+  {
+    "name": "traffic_control_bytes_rx_by_instance",
+    "value": 3445,
+    "labels": {
+      "from_instance_id": "26c6d44c-0d6c-43c7-9eaa-b0fdf2fe8009",
+      "network_name": "demo-net"
+    }
+  },
+  {
+    "name": "traffic_control_bytes_rx_by_instance",
+    "value": 1861,
+    "labels": {
+      "from_instance_id": "581a61ba-d72d-4934-9aaf-ea939b4f33a8",
+      "network_name": "demo-net"
+    }
+  },
+  {
+    "name": "traffic_control_bytes_rx_by_instance",
+    "value": 3395,
+    "labels": {
+      "from_instance_id": "774c237d-11d2-57d6-8f36-400f9f29a79b",
+      "network_name": "demo-net"
+    }
+  },
+  {
+    "name": "traffic_control_bytes_rx_by_instance",
+    "value": 164,
+    "labels": {
+      "from_instance_id": "78f77f85-caa4-4502-989d-627991afd5f8",
+      "network_name": "demo-net"
+    }
+  },
+  {
+    "name": "traffic_control_bytes_rx_by_instance",
+    "value": 1636,
+    "labels": {
+      "from_instance_id": "d7ce1ff0-0eb8-47c4-aa05-6f858ccf0e88",
+      "network_name": "demo-net"
+    }
+  },
+  {
+    "name": "traffic_control_bytes_rx_by_instance",
+    "value": 2313,
+    "labels": {
+      "from_instance_id": "unknown",
+      "network_name": "demo-net"
+    }
+  },
+  {
+    "name": "traffic_control_bytes_tx",
+    "value": 340,
+    "labels": {
+      "network_name": "__access__"
+    }
+  },
+  {
+    "name": "traffic_control_bytes_tx",
+    "value": 17333,
+    "labels": {
+      "network_name": "demo-net"
+    }
+  },
+  {
+    "name": "traffic_control_bytes_tx_by_instance",
+    "value": 2739,
+    "labels": {
+      "network_name": "demo-net",
+      "to_instance_id": "26c6d44c-0d6c-43c7-9eaa-b0fdf2fe8009"
+    }
+  },
+  {
+    "name": "traffic_control_bytes_tx_by_instance",
+    "value": 3210,
+    "labels": {
+      "network_name": "demo-net",
+      "to_instance_id": "581a61ba-d72d-4934-9aaf-ea939b4f33a8"
+    }
+  },
+  {
+    "name": "traffic_control_bytes_tx_by_instance",
+    "value": 3155,
+    "labels": {
+      "network_name": "demo-net",
+      "to_instance_id": "774c237d-11d2-57d6-8f36-400f9f29a79b"
+    }
+  },
+  {
+    "name": "traffic_control_bytes_tx_by_instance",
+    "value": 369,
+    "labels": {
+      "network_name": "demo-net",
+      "to_instance_id": "78f77f85-caa4-4502-989d-627991afd5f8"
+    }
+  },
+  {
+    "name": "traffic_control_bytes_tx_by_instance",
+    "value": 1418,
+    "labels": {
+      "network_name": "demo-net",
+      "to_instance_id": "d7ce1ff0-0eb8-47c4-aa05-6f858ccf0e88"
+    }
+  },
+  {
+    "name": "traffic_control_bytes_tx_by_instance",
+    "value": 332,
+    "labels": {
+      "network_name": "demo-net",
+      "to_instance_id": "unknown"
+    }
+  },
+  {
+    "name": "traffic_control_packets_forwarded",
+    "value": 0,
+    "labels": {
+      "network_name": "demo-net"
+    }
+  },
+  {
+    "name": "traffic_control_packets_rx",
+    "value": 10,
+    "labels": {
+      "network_name": "__access__"
+    }
+  },
+  {
+    "name": "traffic_control_packets_rx",
+    "value": 166,
+    "labels": {
+      "network_name": "demo-net"
+    }
+  },
+  {
+    "name": "traffic_control_packets_rx_by_instance",
+    "value": 16,
+    "labels": {
+      "from_instance_id": "26c6d44c-0d6c-43c7-9eaa-b0fdf2fe8009",
+      "network_name": "demo-net"
+    }
+  },
+  {
+    "name": "traffic_control_packets_rx_by_instance",
+    "value": 11,
+    "labels": {
+      "from_instance_id": "581a61ba-d72d-4934-9aaf-ea939b4f33a8",
+      "network_name": "demo-net"
+    }
+  },
+  {
+    "name": "traffic_control_packets_rx_by_instance",
+    "value": 14,
+    "labels": {
+      "from_instance_id": "774c237d-11d2-57d6-8f36-400f9f29a79b",
+      "network_name": "demo-net"
+    }
+  },
+  {
+    "name": "traffic_control_packets_rx_by_instance",
+    "value": 1,
+    "labels": {
+      "from_instance_id": "78f77f85-caa4-4502-989d-627991afd5f8",
+      "network_name": "demo-net"
+    }
+  },
+  {
+    "name": "traffic_control_packets_rx_by_instance",
+    "value": 8,
+    "labels": {
+      "from_instance_id": "d7ce1ff0-0eb8-47c4-aa05-6f858ccf0e88",
+      "network_name": "demo-net"
+    }
+  },
+  {
+    "name": "traffic_control_packets_rx_by_instance",
+    "value": 3,
+    "labels": {
+      "from_instance_id": "unknown",
+      "network_name": "demo-net"
+    }
+  },
+  {
+    "name": "traffic_control_packets_tx",
+    "value": 10,
+    "labels": {
+      "network_name": "__access__"
+    }
+  },
+  {
+    "name": "traffic_control_packets_tx",
+    "value": 161,
+    "labels": {
+      "network_name": "demo-net"
+    }
+  },
+  {
+    "name": "traffic_control_packets_tx_by_instance",
+    "value": 16,
+    "labels": {
+      "network_name": "demo-net",
+      "to_instance_id": "26c6d44c-0d6c-43c7-9eaa-b0fdf2fe8009"
+    }
+  },
+  {
+    "name": "traffic_control_packets_tx_by_instance",
+    "value": 12,
+    "labels": {
+      "network_name": "demo-net",
+      "to_instance_id": "581a61ba-d72d-4934-9aaf-ea939b4f33a8"
+    }
+  },
+  {
+    "name": "traffic_control_packets_tx_by_instance",
+    "value": 14,
+    "labels": {
+      "network_name": "demo-net",
+      "to_instance_id": "774c237d-11d2-57d6-8f36-400f9f29a79b"
+    }
+  },
+  {
+    "name": "traffic_control_packets_tx_by_instance",
+    "value": 1,
+    "labels": {
+      "network_name": "demo-net",
+      "to_instance_id": "78f77f85-caa4-4502-989d-627991afd5f8"
+    }
+  },
+  {
+    "name": "traffic_control_packets_tx_by_instance",
+    "value": 8,
+    "labels": {
+      "network_name": "demo-net",
+      "to_instance_id": "d7ce1ff0-0eb8-47c4-aa05-6f858ccf0e88"
+    }
+  },
+  {
+    "name": "traffic_control_packets_tx_by_instance",
+    "value": 1,
+    "labels": {
+      "network_name": "demo-net",
+      "to_instance_id": "unknown"
+    }
+  },
+  {
+    "name": "traffic_packets_forwarded",
+    "value": 0,
+    "labels": {
+      "network_name": "demo-net"
+    }
+  },
+  {
+    "name": "traffic_packets_rx",
+    "value": 3,
+    "labels": {
+      "network_name": "demo-net"
+    }
+  },
+  {
+    "name": "traffic_packets_rx_by_instance",
+    "value": 1,
+    "labels": {
+      "from_instance_id": "26c6d44c-0d6c-43c7-9eaa-b0fdf2fe8009",
+      "network_name": "demo-net"
+    }
+  },
+  {
+    "name": "traffic_packets_rx_by_instance",
+    "value": 2,
+    "labels": {
+      "from_instance_id": "78f77f85-caa4-4502-989d-627991afd5f8",
+      "network_name": "demo-net"
+    }
+  },
+  {
+    "name": "traffic_packets_self_rx",
+    "value": 56,
+    "labels": {
+      "network_name": "demo-net"
+    }
+  },
+  {
+    "name": "traffic_packets_self_tx",
+    "value": 52,
+    "labels": {
+      "network_name": "demo-net"
+    }
+  },
+  {
+    "name": "traffic_packets_tx",
+    "value": 0,
+    "labels": {
+      "network_name": "demo-net"
+    }
+  }
+]

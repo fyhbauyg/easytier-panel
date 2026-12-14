@@ -1,0 +1,15 @@
+.gradle/
+.kotlin/
+build/
+app/build/
+local.properties
+build-tools-inspect/
+keystore.properties
+signing/
+*.iml
+.idea/
+fixtures/raw/
+
+build-*.log
+dist/*.apk
+!dist/EasyTierPanel-v2.4.0.apk

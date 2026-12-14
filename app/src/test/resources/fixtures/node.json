@@ -1,0 +1,70 @@
+{
+  "peer_id": 1000000001,
+  "ipv4_addr": "10.99.0.2/24",
+  "proxy_cidrs": [],
+  "hostname": "Phone-Local",
+  "stun_info": {
+    "udp_nat_type": 3,
+    "tcp_nat_type": 3,
+    "last_update_time": 1797263343,
+    "public_ip": [
+      "203.0.113.10",
+      "2001:db8::10"
+    ],
+    "min_port": 4479,
+    "max_port": 4479
+  },
+  "inst_id": "11111111-2222-4333-8444-555555555555",
+  "listeners": [
+    "ring://11111111-2222-4333-8444-555555555555",
+    "tcp://0.0.0.0:36671",
+    "tcp://[::]:46599",
+    "udp://0.0.0.0:45196",
+    "udp://[::]:37255",
+    "wss://0.0.0.0:41031/",
+    "wss://[::]:45979/",
+    "quic://0.0.0.0:41633"
+  ],
+  "config": "hostname = \"Phone-Local\"\ninstance_name = \"demo-net\"\ninstance_id = \"11111111-2222-4333-8444-555555555555\"\nipv4 = \"10.99.0.2/24\"\ndhcp = false\nlisteners = [\n    \"quic://0.0.0.0:0\",\n    \"tcp://0.0.0.0:0\",\n    \"udp://0.0.0.0:0\",\n    \"wss://0.0.0.0:0/\",\n]\n\n[network_identity]\nnetwork_name = \"demo-net\"\n\n[[peer]]\nuri = \"https://api.console.easytier.net/api/v1/peer-resolve/user/REDACTED_PEER_RESOLVE_TOKEN\"\n\n[secure_mode]\nenabled = true\nlocal_private_key = \"REDACTED\"\nlocal_public_key = \"REDACTED\"\n\n[flags]\naccept_dns = true\nenable_kcp_proxy = true\nenable_quic_proxy = true\nlatency_first = true\nneed_p2p = true\nprivate_mode = true\nproxy_forward_by_system = true\nuse_smoltcp = true\n\n[source]\nsource = \"webhook\"\n",
+  "version": "2.6.4-8428a89d",
+  "feature_flag": {
+    "is_public_server": false,
+    "avoid_relay_data": false,
+    "kcp_input": true,
+    "no_relay_kcp": false,
+    "support_conn_list_sync": true,
+    "quic_input": true,
+    "no_relay_quic": false,
+    "is_credential_peer": false,
+    "need_p2p": true,
+    "disable_p2p": false,
+    "ipv6_public_addr_provider": false
+  },
+  "ip_list": {
+    "public_ipv4": {
+      "addr": 3405803786
+    },
+    "interface_ipv4s": [
+      {
+        "addr": 174260226
+      }
+    ],
+    "public_ipv6": {
+      "part1": 536939960,
+      "part2": 0,
+      "part3": 0,
+      "part4": 16
+    },
+    "interface_ipv6s": [
+      {
+        "part1": 536939960,
+        "part2": 0,
+        "part3": 0,
+        "part4": 16
+      }
+    ],
+    "listeners": []
+  },
+  "public_ipv6_addr": null,
+  "ipv6_public_addr_prefix": null
+}
