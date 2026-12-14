@@ -20,8 +20,8 @@ android {
         applicationId = "com.congge.easytierpanel"
         minSdk = 26
         targetSdk = 34
-        versionCode = 8
-        versionName = "2.4.0"
+        versionCode = 9
+        versionName = "2.5.0"
         vectorDrawables.useSupportLibrary = false
     }
 
