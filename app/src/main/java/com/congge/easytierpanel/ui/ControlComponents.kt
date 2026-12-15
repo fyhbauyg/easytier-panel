@@ -57,6 +57,7 @@ fun ModuleControlCard(
     state: PanelUiState,
     onRequestDisable: () -> Unit,
     onRequestEnable: () -> Unit,
+    onRequestRestart: () -> Unit = {},
     onEditConfig: () -> Unit,
     onImportConfig: () -> Unit,
     onExportConfig: () -> Unit,
@@ -163,6 +164,35 @@ fun ModuleControlCard(
                     contentColor = PanelColors.TextSecondary,
                     onClick = {},
                 )
+            }
+            Spacer(Modifier.height(9.dp))
+            // Restart keeps the module enabled and asks its watchdog to spawn a new core.
+            Surface(
+                onClick = onRequestRestart,
+                enabled = runtime == NetworkRuntimeState.RUNNING && !state.controlBusy,
+                modifier = Modifier.fillMaxWidth().height(44.dp),
+                shape = RoundedCornerShape(12.dp),
+                color = PanelColors.Accent.copy(alpha = 0.10f),
+                contentColor = PanelColors.Accent,
+                border = BorderStroke(1.dp, PanelColors.Accent.copy(alpha = 0.42f)),
+            ) {
+                Row(
+                    modifier = Modifier.padding(horizontal = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.Center,
+                ) {
+                    if (state.controlBusy) {
+                        CircularProgressIndicator(color = PanelColors.Accent, strokeWidth = 2.dp, modifier = Modifier.size(16.dp))
+                    } else {
+                        Icon(Icons.Rounded.Refresh, null, modifier = Modifier.size(18.dp))
+                    }
+                    Spacer(Modifier.width(7.dp))
+                    Text(
+                        if (state.controlBusy) "正在重启核心…" else "重启核心",
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                }
             }
             Spacer(Modifier.height(9.dp))
             Surface(
@@ -338,12 +368,25 @@ private fun ControlMainButton(
 @Composable
 fun ControlConfirmDialog(
     enable: Boolean,
+    restart: Boolean = false,
     onConfirm: () -> Unit,
     onDismiss: () -> Unit,
 ) {
-    val accent = if (enable) PanelColors.Upload else Color(0xFFF87171)
-    val title = if (enable) "启用模块并恢复网络？" else "禁用网络并停用模块？"
-    val confirmLabel = if (enable) "确认启用" else "确认禁用"
+    val accent = when {
+        restart -> PanelColors.Accent
+        enable -> PanelColors.Upload
+        else -> Color(0xFFF87171)
+    }
+    val title = when {
+        restart -> "重启 EasyTier 核心？"
+        enable -> "启用模块并恢复网络？"
+        else -> "禁用网络并停用模块？"
+    }
+    val confirmLabel = when {
+        restart -> "确认重启"
+        enable -> "确认启用"
+        else -> "确认禁用"
+    }
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 22.dp),
@@ -362,7 +405,9 @@ fun ControlConfirmDialog(
                 Text(title, style = MaterialTheme.typography.titleLarge.copy(fontSize = 19.sp), color = PanelColors.TextPrimary, fontWeight = FontWeight.Bold)
                 Spacer(Modifier.height(10.dp))
                 Text(
-                    text = if (enable) {
+                    text = if (restart) {
+                        "将向 easytier-core 发送 SIGTERM，由模块 watchdog 重新拉起新进程。\n\n重启期间网络会短暂中断，模块保持启用，配置文件和 disable 状态不会修改。本应用会等待并确认新的核心 PID。"
+                    } else if (enable) {
                         "将移除 /data/adb/modules/easytier_magisk/disable，由模块 watchdog 启动 easytier-core。\n\n恢复后会重新连接配置服务器并按当前配置建立隧道；本应用会继续轮询直到显示运行中。"
                     } else {
                         "将写入 /data/adb/modules/easytier_magisk/disable。模块 watchdog 会终止 easytier-core，所有节点连接和虚拟网络将立即断开。\n\n这是 Magisk 的持久停用标志：重启手机后仍保持停用，直到在面板中点“启用模块 · 恢复网络”。不会删除配置、日志或模块文件。"
@@ -387,8 +432,8 @@ fun ControlConfirmDialog(
                         onClick = onConfirm,
                         modifier = Modifier.weight(1f).height(44.dp),
                         shape = RoundedCornerShape(12.dp),
-                        color = if (enable) PanelColors.Upload else Color(0xFFDC2626),
-                        contentColor = if (enable) Color(0xFF052E16) else Color.White,
+                        color = when { restart -> PanelColors.Accent; enable -> PanelColors.Upload; else -> Color(0xFFDC2626) },
+                        contentColor = when { restart -> Color(0xFF042F2E); enable -> Color(0xFF052E16); else -> Color.White },
                     ) {
                         Box(contentAlignment = Alignment.Center) {
                             Text(confirmLabel, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)

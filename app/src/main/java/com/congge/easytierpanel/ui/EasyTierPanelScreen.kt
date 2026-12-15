@@ -99,6 +99,7 @@ fun PanelRoute(viewModel: PanelViewModel) {
         onRetry = viewModel::retry,
         onLoadVpnPortal = viewModel::loadVpnPortal,
         onSetModuleEnabled = viewModel::setModuleEnabled,
+        onRestartCore = viewModel::restartCore,
         onRefreshExtras = viewModel::loadDeviceExtras,
         onOpenConfigEditor = viewModel::openConfigEditor,
         onDraftChange = viewModel::updateConfigDraft,
@@ -124,6 +125,7 @@ fun EasyTierPanelScreen(
     onRetry: () -> Unit,
     onLoadVpnPortal: () -> Unit,
     onSetModuleEnabled: (Boolean) -> Unit = {},
+    onRestartCore: () -> Unit = {},
     onRefreshExtras: () -> Unit = {},
     onOpenConfigEditor: () -> Unit = {},
     onDraftChange: (String) -> Unit = {},
@@ -144,6 +146,7 @@ fun EasyTierPanelScreen(
     var activeDialog by rememberSaveable { mutableStateOf<String?>(null) }
     var selectedNode by remember { mutableStateOf<NodeRow?>(null) }
     var confirmControlTarget by remember { mutableStateOf<Boolean?>(null) }
+    var confirmRestartCore by remember { mutableStateOf(false) }
     val liveSelected = selectedNode?.let { old ->
         state.rows.firstOrNull { it.id != null && it.id == old.id }
             ?: state.rows.firstOrNull { it.hostname != null && it.hostname == old.hostname }
@@ -171,6 +174,7 @@ fun EasyTierPanelScreen(
                 onNodeClick = { selectedNode = it },
                 onRequestDisable = { confirmControlTarget = false },
                 onRequestEnable = { confirmControlTarget = true },
+                onRequestRestart = { confirmRestartCore = true },
                 onEditConfig = onOpenConfigEditor,
                 onDismissControlFeedback = onDismissControlFeedback,
             )
@@ -231,6 +235,17 @@ fun EasyTierPanelScreen(
                 onDismiss = { confirmControlTarget = null },
             )
         }
+        if (confirmRestartCore) {
+            ControlConfirmDialog(
+                enable = true,
+                restart = true,
+                onConfirm = {
+                    confirmRestartCore = false
+                    onRestartCore()
+                },
+                onDismiss = { confirmRestartCore = false },
+            )
+        }
         if (state.editor != null) {
             ConfigEditorDialog(
                 state = state,
@@ -263,6 +278,7 @@ private fun ReadyContent(
     onNodeClick: (NodeRow) -> Unit,
     onRequestDisable: () -> Unit,
     onRequestEnable: () -> Unit,
+    onRequestRestart: () -> Unit = {},
     onEditConfig: () -> Unit,
     onDismissControlFeedback: () -> Unit,
 ) {
@@ -317,6 +333,7 @@ private fun ReadyContent(
                 state = state,
                 onRequestDisable = onRequestDisable,
                 onRequestEnable = onRequestEnable,
+                onRequestRestart = onRequestRestart,
                 onEditConfig = onEditConfig,
                 onImportConfig = onImportConfig,
                 onExportConfig = onExportConfig,

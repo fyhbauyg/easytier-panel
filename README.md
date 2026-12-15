@@ -1,8 +1,12 @@
-# EasyTier 面板 v2.4.0
+# EasyTier 面板 v2.6.0
 
 项目仓库：[fyhbauyg/easytier-panel](https://github.com/fyhbauyg/easytier-panel) · [Releases](https://github.com/fyhbauyg/easytier-panel/releases)
 
-独立实现的 Kotlin + Jetpack Compose 应用，包名 `com.congge.easytierpanel`。通过 libsu 申请 Root，在本机读取 EasyTier Magisk v2.6.4 的 `easytier-cli`，提供实时仪表盘、Pro 风格设备详情、模块启停、配置编辑、`config.toml` 导入导出、事件日志导出、采样设置、显示内容开关、NAT 等级和丢包率显示。
+## v2.6.0 重启核心按钮
+
+模块与网络控制卡新增“重启核心”按钮：仅运行中可用，点击后弹出二次确认；确认后发送 SIGTERM，由 watchdog 拉起新核心，ViewModel 轮询并核对新 PID，成功后提示新的核心 PID 并刷新数据。真机 Redmi 实测 PID 10806 → 26971，tun0 与节点连接恢复。
+
+独立实现的 Kotlin + Jetpack Compose 应用，包名 `com.congge.easytierpanel`。
 
 ![v2.3.0 图形化编辑 command_args](docs/screenshots/v230-command-args-gui.png)
 
@@ -10,21 +14,20 @@
 
 ## 模块 WebUI
 
-仓库新增 [webui](webui/README.md)：直接安装到现有 EasyTier Magisk 模块的 `webroot/`，由 root 管理器的 WebUI 宿主打开，不需要 APK 更新、Web 服务器或常驻进程。包含运行总览、节点延迟/丢包率/NAT 表、本机详情、遮盖敏感字段的配置预览与运行日志，适配的 Root 桥为 `ksu.exec(cmd, callback)`。已部署到备用 Redmi 的 `/data/adb/modules/easytier_magisk/webroot/` 并在已安装的 KsuWebUI 宿主机真机验证。该 WebUI 当前只读，配置修改仍使用 Android 面板 v2.4.0。
-
+模块 WebUI 已独立维护：[fyhbauyg/easytier-webui](https://github.com/fyhbauyg/easytier-webui)，不再随 APK 绑定版本。当前 v2.6.0，支持本机监控、可写图形配置和重启核心等，详见该仓库 README；本仓库中的 webui 目录为早期历史版本。
 ## 1. 当前交付
 
 | 文件 | 说明 |
 | --- | --- |
-| [dist/EasyTierPanel-v2.4.0.apk](dist/EasyTierPanel-v2.4.0.apk) | 当前交付的 signed release APK，11,141,952 字节 |
+| [dist/EasyTierPanel-v2.6.0.apk](dist/EasyTierPanel-v2.6.0.apk) | 当前交付的 signed release APK，11,158,336 字节 |
 | [app/src/main](app/src/main) | 完整源码，Kotlin + Compose Material3 + libsu |
 | [app/src/test](app/src/test) | 48 个 JVM 单测与脱敏 fixture |
 | [docs/screenshots](docs/screenshots) | 真机截图：菜单、事件日志导出、设置、显示内容、丢包率 |
 | [README.md](README.md) | 本文件 |
 
-v2.4.0 APK：
+v2.6.0 APK：
 
-- 包名 `com.congge.easytierpanel`，versionCode `8`，versionName `2.4.0`
+- 包名 `com.congge.easytierpanel`，versionCode `9`，versionName `2.6.0`
 - minSdk 26，targetSdk 34，compileSdk 36
 - 使用个人发布签名密钥 `C:\Users\congge\Documents\dsh\my-release.jks`，别名 `wiwi`，PKCS12，RSA 2048，证书主体 `CN=congge, C=CN`
 - 签名证书 SHA-256：`D1:AD:59:41:93:95:1C:00:D5:73:1E:8C:60:AC:43:18:62:80:09:4D:C9:13:4A:62:F9:DC:CE:4F:CE:3E:77:36`

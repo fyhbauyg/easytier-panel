@@ -280,6 +280,12 @@ class EasyTierRepository(
         return true
     }
 
+    /** Read the current core PID for confirming that a restart produced a new process. */
+    suspend fun readCorePid(): Int? {
+        val result = root.run("读取核心 PID", "pidof easytier-core 2>/dev/null", 5_000L)
+        return result.stdout.trim().split(Regex("\\s+")).firstOrNull()?.toIntOrNull()
+    }
+
     private suspend fun readNetworkNameFallback(): String? {
         val command = "if [ -f $CONFIG_TOML ]; then cat $CONFIG_TOML; fi"
         return runCatching { root.run("读取配置", command) }

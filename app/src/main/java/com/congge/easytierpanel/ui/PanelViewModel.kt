@@ -498,6 +498,78 @@ class PanelViewModel @JvmOverloads constructor(
         }
     }
 
+    /** Restart the running core and wait until the watchdog brings up a new PID. */
+    fun restartCore() {
+        if (controlJob?.isActive == true) return
+        controlJob = viewModelScope.launch {
+            _state.update {
+                it.copy(
+                    controlBusy = true,
+                    controlTargetEnabled = true,
+                    controlError = null,
+                    controlNotice = "正在重启 easytier-core…",
+                )
+            }
+            try {
+                val before = repository.readRuntimeStatus()
+                if (!before.moduleEnabled || !before.coreRunning) {
+                    throw IllegalStateException("核心当前未运行，请先启用模块")
+                }
+                val oldPid = repository.readCorePid() ?: throw IllegalStateException("读取当前核心 PID 失败")
+                repository.restartCore()
+                var status = before
+                var newPid: Int? = oldPid
+                val deadline = SystemClock.elapsedRealtime() + CONTROL_WAIT_MS
+                while (SystemClock.elapsedRealtime() < deadline) {
+                    delay(350L)
+                    if (!callIsActive()) return@launch
+                    status = repository.readRuntimeStatus()
+                    newPid = repository.readCorePid()
+                    if (status.moduleEnabled && status.coreRunning && newPid != null && newPid != oldPid) break
+                }
+                val restarted = status.moduleEnabled && status.coreRunning && newPid != null && newPid != oldPid
+                if (restarted) {
+                    baseline = null
+                    _state.update { old ->
+                        applyRuntimeStatus(
+                            state = old.copy(
+                                runtimeStatus = status,
+                                controlBusy = false,
+                                controlTargetEnabled = null,
+                                controlNotice = "核心已重启 · 新 PID $newPid",
+                                controlError = null,
+                                extras = null,
+                                latestRates = null,
+                            ),
+                            runtime = status,
+                        )
+                    }
+                } else {
+                    _state.update {
+                        it.copy(
+                            runtimeStatus = status,
+                            controlBusy = false,
+                            controlTargetEnabled = null,
+                            controlNotice = null,
+                            controlError = "已发送重启信号，但未在等待时间内确认新的核心 PID",
+                        )
+                    }
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (t: Throwable) {
+                _state.update {
+                    it.copy(
+                        controlBusy = false,
+                        controlTargetEnabled = null,
+                        controlNotice = null,
+                        controlError = userMessage(t),
+                    )
+                }
+            }
+        }
+    }
+
     fun openConfigEditor() {
         val existing = _state.value.editor
         if (existing != null) {
