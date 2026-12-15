@@ -1,7 +1,11 @@
-# EasyTier 面板 v2.6.0
+# EasyTier 面板 v2.6.1
 
 项目仓库：[fyhbauyg/easytier-panel](https://github.com/fyhbauyg/easytier-panel) · [Releases](https://github.com/fyhbauyg/easytier-panel/releases)
 
+
+## v2.6.1 修复事件日志重复键崩溃
+
+修复 Android 16 / OnePlus 上事件日志弹窗崩溃：Key "11:20:17-659418050" was already used。根因是 LazyColumn 使用 timeLabel + hashCode 作为 key，同一秒记录两条完全相同的应用内错误时碰撞。现改用唯一的列表位置键，新增 EventLogKeyTest 回归；v2.6.0 的模块控制重启核心按钮保留。
 ## v2.6.0 重启核心按钮
 
 模块与网络控制卡新增“重启核心”按钮：仅运行中可用，点击后弹出二次确认；确认后发送 SIGTERM，由 watchdog 拉起新核心，ViewModel 轮询并核对新 PID，成功后提示新的核心 PID 并刷新数据。真机 Redmi 实测 PID 10806 → 26971，tun0 与节点连接恢复。
@@ -25,9 +29,9 @@
 | [docs/screenshots](docs/screenshots) | 真机截图：菜单、事件日志导出、设置、显示内容、丢包率 |
 | [README.md](README.md) | 本文件 |
 
-v2.6.0 APK：
+v2.6.1 APK：
 
-- 包名 `com.congge.easytierpanel`，versionCode `9`，versionName `2.6.0`
+- 包名 `com.congge.easytierpanel`，versionCode `10`，versionName `2.6.1`
 - minSdk 26，targetSdk 34，compileSdk 36
 - 使用个人发布签名密钥 `C:\Users\congge\Documents\dsh\my-release.jks`，别名 `wiwi`，PKCS12，RSA 2048，证书主体 `CN=congge, C=CN`
 - 签名证书 SHA-256：`D1:AD:59:41:93:95:1C:00:D5:73:1E:8C:60:AC:43:18:62:80:09:4D:C9:13:4A:62:F9:DC:CE:4F:CE:3E:77:36`

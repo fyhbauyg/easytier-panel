@@ -178,7 +178,9 @@ fun EventLogDialog(
                             )
                         }
                     } else {
-                        items(appErrors.asReversed(), key = { "${it.timeLabel}-${it.hashCode()}" }) { entry ->
+                        // A timestamp + data-class hash is not unique: two identical failures in one second
+                        // produced duplicate LazyColumn keys and crashed the log dialog. Position is unique.
+                        itemsIndexed(appErrors.asReversed(), key = { index, _ -> appErrorItemKey(index) }) { _, entry ->
                             Row(modifier = Modifier.fillMaxWidth()) {
                                 Text(
                                     text = entry.timeLabel,
@@ -207,6 +209,8 @@ fun EventLogDialog(
         }
     }
 }
+
+internal fun appErrorItemKey(index: Int): String = "app-error-$index"
 
 @Composable
 fun VpnPortalDialog(
